@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أجي عندي | خدمة التوصيل والتقضية السريعة بفاس - ياسين</title>
+  <meta name="description" content="أجي عندي - خدمة التوصيل والتقضية السريعة في فاس مع ياسين. نتقضى ليك، دوائك، خبز، ومستلزماتك اليومية بسرعة وأمان.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 90px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 36px;
+      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      color: #fff;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #e2e8f0;
+      margin-bottom: 22px;
+      max-width: 560px;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      padding: 22px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.98rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 42px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-title h2 {
+      font-size: 1.75rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .card .icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Form */
+    .order-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(15, 118, 110, 0.25);
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 26px 0;
+      margin-top: 24px;
+    }
+
+    footer strong {
+      color: #fff;
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #16a34a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+      z-index: 200;
+    }
+
+    .wa-float:hover {
+      background: #15803d;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span>🛵 أجي عندي</span>
+        <span class="brand-badge">Livraison • فاس</span>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="tel:+212661865154">📞 0661865154</a>
+        <a class="btn btn-accent" href="#order">اطلب الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="pill">⚡ سرعة وأمان</span>
+            <span class="pill">🌙 خدمة نهاراً وليلاً</span>
+            <span class="pill">📍 مدينة فاس</span>
+          </div>
+          <h1>نتقضى ليك، دوائك، خبزك… كلشي يوصل لباب دارك</h1>
+          <p>
+            مع <strong>ياسين</strong> في خدمة <strong>«أجي عندي»</strong>، ما تحتاجش تخرج وتضيع وقتك.
+            أرسل طلبك عبر واتساب وتوصل به بسرعة وأمان داخل مدينة فاس.
+          </p>
+          <div class="nav-actions">
+            <a class="btn btn-accent" href="#order">📝 أرسل طلبك عبر واتساب</a>
+            <a class="btn btn-primary" href="tel:+212661865154" style="border:1px solid rgba(255,255,255,0.35);">اتصل مباشرة بـ ياسين</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>شنو نقدر نوصّل ليك؟</h3>
+          <ul>
+            <li>✅ <strong>نتقضى ليك:</strong> خضار، فواكه، ومستلزمات الحانوت</li>
+            <li>✅ <strong>دوائك:</strong> جلب الأدوية من الصيدلية بسرعة وعناية</li>
+            <li>✅ <strong>الخبز والمخبوزات:</strong> سخون من المخبزة لباب الدار</li>
+            <li>✅ <strong>طرود وأغراض شخصية:</strong> توصيل موثوق داخل فاس</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="section-title">
+        <h2>خدمات «أجي عندي»</h2>
+        <p>كل ما تحتاجه يومياً، نجيبه ليك بثقة واحترافية</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="icon">🛒</span>
+          <h3>نتقضى ليك (Courses)</h3>
+          <p>تقدية من السوبرماركت، الحانوت، أو السوق اليومي حسب قائمتك تماماً.</p>
+        </div>
+        <div class="card">
+          <span class="icon">💊</span>
+          <h3>دوائك (Pharmacie)</h3>
+          <p>نجيب ليك الأدوية والمستلزمات الطبية من الصيدلية مع الحفاظ على الخصوصية والسرعة.</p>
+        </div>
+        <div class="card">
+          <span class="icon">🥖</span>
+          <h3>خبز ومخبوزات</h3>
+          <p>خبز، مسمن، أو حلويات من المخبزة المفضلة عندك حتى لدارك.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="container">
+      <div class="section-title">
+        <h2>اطلب خدمتك الآن</h2>
+        <p>املأ المعلومات التالية وسيتم تجهيز رسالة جاهزة لإرسالها مباشرة إلى ياسين على واتساب</p>
+      </div>
+
+      <div class="order-box">
+        <form id="orderForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="customerName">الاسم الكريم</label>
+              <input type="text" id="customerName" placeholder="مثال: أمين" required>
+            </div>
+            <div class="form-group">
+              <label for="neighborhood">الحي / العنوان بفاس</label>
+              <input type="text" id="neighborhood" placeholder="مثال: طريق صفرو، فاس" required>
+            </div>
+            <div class="form-group full">
+              <label for="serviceType">نوع الخدمة</label>
+              <select id="serviceType">
+                <option value="نتقضى ليك (Courses)">نتقضى ليك (Courses)</option>
+                <option value="دوائك (Pharmacie)">دوائك (Pharmacie)</option>
+                <option value="خبز ومخبوزات">خبز ومخبوزات</option>
+                <option value="توصيل أغراض / طلب آخر">توصيل أغراض / طلب آخر</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="orderDetails">تفاصيل الطلب</label>
+              <textarea id="orderDetails" placeholder="اكتب شنو بغيتي (مثلاً: 2 خبز، دواء من الصيدلية، أو قائمة التقدية)..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-accent" style="width: 100%; font-size: 1.05rem;">
+            💬 إرسال الطلب عبر واتساب
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>أجي عندي</strong> — خدمة التوصيل والتقضية السريعة بفاس | <strong>ياسين</strong></p>
+      <p style="margin-top: 6px;">للتواصل المباشر: <a href="tel:+212661865154" style="color:#fb923c; font-weight:700;">0661865154</a></p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/212661865154?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D8%A7%D8%B3%D9%8A%D9%86%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A3%D8%AC%D9%8A%20%D8%B9%D9%86%D8%AF%D9%8A." target="_blank" rel="noopener">
+    💬 واتساب
+  </a>
+
+  <script>
+    const phoneInternational = '212661865154';
+    document.getElementById('orderForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('customerName').value.trim();
+      const neighborhood = document.getElementById('neighborhood').value.trim();
+      const service = document.getElementById('serviceType').value;
+      const details = document.getElementById('orderDetails').value.trim();
+
+      const message =
+        `السلام عليكم ياسين، بغيت نطلب خدمة *أجي عندي*:%0A` +
+        `👤 الاسم: ${encodeURIComponent(name)}%0A` +
+        `📍 الحي/العنوان: ${encodeURIComponent(neighborhood)}%0A` +
+        `🛵 نوع الخدمة: ${encodeURIComponent(service)}%0A` +
+        `📝 التفاصيل: ${encodeURIComponent(details)}`;
+
+      window.open(`https://wa.me/${phoneInternational}?text=${message}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
